@@ -121,11 +121,11 @@ tectonic dokumentacija/porocilo/main.tex
 Slike morajo ostati v mapi \texttt{dokumentacija/slike}. Končni PDF oddamo skupaj z izvorno datoteko; pomožne datoteke izloči \texttt{.gitignore}.
 
 \subsection{Delo z Gitom}
-Novo izvedbo pripravljamo na Žigovi veji \texttt{ziga}. Spremembe so razdeljene po vsebini: strani in CSS; preverjanje obrazca in povezav; objava in dokumentacija. Ob zaključku jih z običajnim merge commitom združimo v \texttt{main} in pošljemo na GitHub. Zgodovine prejšnjih nalog ne prepisujemo.
+Novo izvedbo smo pripravili na Žigovi veji \texttt{ziga}. Spremembe so razdeljene po vsebini: strani in CSS; preverjanje obrazca in povezav; objava in dokumentacija. Prvi trije novi vsebinski commiti so \texttt{5c3a30a}, \texttt{108f945} in \texttt{c6532de}. Z običajnimi merge commiti smo spremembe združili v \texttt{main} in jih poslali na GitHub. Združevanje je bilo brez konfliktov; zgodovine prejšnjih nalog nismo prepisovali.
 
 Vsak član mora svoj del dejansko pregledati, spremeniti na svoji veji in objaviti pod svojim računom. Ob začetnem pregledu sta imela Leo in Anže vsak po dva commita, pri čemer je bil eden združitveni. To še ne dokazuje treh lastnih vsebinskih commitov za to nalogo. Konkretna navodila in opravila za dopolnitev so v \texttt{NAVODILA-ZA-EKIPO.md}. Avtorjev drugih članov ne ponarejamo.
 
-Če se pri združevanju pojavi konflikt, pregledamo označene dele, ohranimo dogovorjeno vsebino, odstranimo oznake konflikta ter izvedemo \texttt{git add} in \texttt{git commit}. Pred pushom ponovno preverimo stran. Dejanski rezultat združevanja je zapisan v \texttt{PREVERJANJE.md}.
+Če se pri nadaljnjem združevanju pojavi konflikt, pregledamo označene dele, ohranimo dogovorjeno vsebino, odstranimo oznake konflikta ter izvedemo \texttt{git add} in \texttt{git commit}. Pred pushom ponovno preverimo stran. Dejanski rezultat združevanja je zapisan v \texttt{PREVERJANJE.md}.
 
 \subsection{Samodejna objava}
 Potek v \texttt{.github/workflows/pages.yml} se sproži ob spremembi HTML na veji \texttt{main}, poleg tega pa še ob spremembah v \texttt{assets}, skriptu za preverjanje in datoteki poteka. Možen je tudi ročni zagon.
@@ -133,6 +133,8 @@ Potek v \texttt{.github/workflows/pages.yml} se sproži ob spremembi HTML na vej
 GitHub Actions prevzame datoteke, preveri povezave in pripravi mapo \texttt{\_site}. Vanjo kopira HTML in \texttt{assets}, doda \texttt{.nojekyll}, naloži artefakt in ga objavi na GitHub Pages. Pri statični strani gradnja pomeni pripravo teh datotek; prevajanje ogrodja ni potrebno. Koraki sledijo uradni dokumentaciji GitHub \cite{pages}.
 
 Objava potrebuje dovoljenja \texttt{contents: read}, \texttt{pages: write} in \texttt{id-token: write}. V nastavitvah repozitorija mora biti izbran način objave GitHub Actions. Povezava je \url{https://zigatrbo.github.io/bytefix/}. Dokaz uspešnega zagona in preverjanja spremembe po pushu je v \path{dokumentacija/PREVERJANJE.md}.
+
+Prva objava za commit \texttt{9656d4f} je uspela v zagonu Actions \texttt{47507462206}. Nato smo na domačo stran dodali začetno ceno diagnostike in spremembo ponovno poslali na \texttt{main}. Zagon \texttt{47507561950} za commit \texttt{367df85} je prav tako uspel. Dopolnitev »Diagnostika od 20 EUR« je bila potrjena na javni strani; vseh osem objavljenih datotek je vrnilo HTTP 200 in se po SHA-256 ujemalo z Git commitom.
 
 \newpage
 \section{Navodila za uporabo}
