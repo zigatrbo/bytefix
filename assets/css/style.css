@@ -78,6 +78,7 @@ td:last-child { white-space: nowrap; color: var(--green); font-weight: 700; }
 tbody tr:target { background: var(--pale); }
 .price-notes { margin-top: 1.5rem; color: var(--muted); max-width: 850px; }
 .price-notes ul { padding-left: 1.2rem; }
+.back-link { margin-bottom: 3rem; }
 .contact-grid { display: grid; grid-template-columns: .85fr 1.4fr; gap: 3rem; padding-bottom: 3rem; }
 .contact-info { background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 1.8rem; align-self: start; }
 .contact-info h2 { font-size: 1.4rem; }
