@@ -1,0 +1,31 @@
+# LaTeX: obdržimo .tex, slike in končni PDF
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.xdv
+
+# Sistem, urejevalniki in lokalna orodja
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+.venv/
+_site/
+.local/
+test-results/

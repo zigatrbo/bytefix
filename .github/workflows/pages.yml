@@ -1,0 +1,52 @@
+name: Objava ByteFix na GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - 'assets/**'
+      - 'scripts/preveri-stran.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Prevzem repozitorija
+        uses: actions/checkout@v6
+
+      - name: Preverjanje HTML povezav in datotek
+        run: python3 scripts/preveri-stran.py
+
+      - name: Priprava staticne strani
+        run: |
+          mkdir _site
+          cp index.html storitve.html cenik.html kontakt.html _site/
+          cp -R assets _site/assets
+          touch _site/.nojekyll
+
+      - name: Nastavitev GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Shranjevanje zgrajene strani
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Objava
+        id: deployment
+        uses: actions/deploy-pages@v4

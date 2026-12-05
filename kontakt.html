@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spoznaj ByteFix, izmišljeni računalniški servis iz Maribora, in preizkusi predstavitveni kontaktni obrazec.">
+  <title>O nas in kontakt | ByteFix</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <script src="assets/js/kontakt.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="logo" href="index.html" aria-label="ByteFix – domov"><span class="logo-mark" aria-hidden="true">BF</span><span>Byte<em>Fix</em></span></a>
+    <nav aria-label="Glavna navigacija"><ul class="nav-list">
+      <li><a href="index.html">Domov</a></li><li><a href="storitve.html">Storitve</a></li><li><a href="cenik.html">Cenik</a></li><li><a href="kontakt.html" aria-current="page">O nas in kontakt</a></li>
+    </ul></nav>
+  </div></header>
+  <main id="vsebina" class="container">
+    <div class="intro">
+      <p class="eyebrow">Spoznaj ByteFix</p>
+      <h1>O nas in kontakt</h1>
+      <p class="lead">Tehnične težave razložimo razumljivo. Naš cilj je, da veš, kaj se z napravo dogaja in kakšne možnosti imaš.</p>
+    </div>
+    <section class="about" aria-labelledby="o-nas">
+      <h2 id="o-nas">Majhen servis z jasno idejo</h2>
+      <p>ByteFix je izmišljeno podjetje, ustanovljeno leta 2024 v Mariboru. Posameznikom in manjšim podjetjem nudi diagnostiko, popravila, nadgradnje ter osnovno IT podporo. Z vzdrževanjem in premišljenimi nadgradnjami želi podaljševati življenjsko dobo naprav.</p>
+      <p class="small">Spletno stran smo pri predmetu KIDS pripravili Žiga Trbovšek, Leo Dragić in Anže Pečak.</p>
+    </section>
+    <div class="contact-grid">
+      <aside class="contact-info" aria-labelledby="kontaktni-podatki">
+        <h2 id="kontaktni-podatki">Kontakt in lokacija</h2>
+        <dl>
+          <dt>Telefon (demo)</dt><dd>+386 (0)2 000 00 00</dd>
+          <dt>E-pošta (demo)</dt><dd>info@bytefix.example</dd>
+          <dt>Lokacija</dt><dd>Maribor, Slovenija</dd>
+          <dt>Delovni čas (demo)</dt><dd>Ponedeljek–petek<br>8.00–16.00</dd>
+        </dl>
+        <p class="small">Predstavitveni podatki izmišljenega podjetja. Telefon in e-pošta nista namenjena dejanskemu naročanju.</p>
+      </aside>
+      <section id="obrazec" aria-labelledby="obrazec-naslov">
+        <h2 class="form-heading" id="obrazec-naslov">Opiši svojo težavo</h2>
+        <p class="notice" id="demo-pojasnilo">To je predstavitveni obrazec. Sporočilo se ne pošlje, podatki pa se ne shranijo. Za preizkus uporabi izmišljene podatke.</p>
+        <noscript><p class="notice">Za preizkus preverjanja vnosa omogoči JavaScript. Sporočil tudi takrat ne pošiljamo.</p></noscript>
+        <form id="kontaktni-obrazec" aria-describedby="demo-pojasnilo" onsubmit="return false">
+          <div class="form-row">
+            <div class="field"><label for="ime">Ime in priimek *</label><input id="ime" name="ime" type="text" autocomplete="name" required maxlength="100"></div>
+            <div class="field"><label for="email">E-pošta *</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="150"></div>
+          </div>
+          <div class="field"><label for="storitev">Storitev</label><select id="storitev" name="storitev">
+            <option value="">Izberi storitev</option><option value="diagnostika">Diagnostika</option><option value="popravilo">Popravilo računalnika</option><option value="nadgradnja">Nadgradnja</option><option value="podpora">IT podpora</option><option value="drugo">Drugo / ne vem</option>
+          </select></div>
+          <div class="field"><label for="tezava">Opis težave *</label><textarea id="tezava" name="tezava" rows="4" required maxlength="2000" placeholder="Katero napravo uporabljaš in kaj ne deluje?"></textarea></div>
+          <p class="small">* Obvezno polje. Ne vpisuj gesel ali drugih občutljivih podatkov.</p>
+          <button class="button" type="submit" id="preveri" disabled>Preveri vnos (demo)</button>
+          <p class="notice form-status" id="obvestilo" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+    </div>
+    <section class="section faq" aria-labelledby="vprasanja-naslov">
+      <h2 id="vprasanja-naslov">Pogosta vprašanja</h2>
+      <details><summary>Kaj pripravim pred obiskom servisa?</summary><p>Zapiši model naprave, opis težave in morebitno sporočilo o napaki. Pri prenosniku pripravi tudi napajalnik. Pred predajo se dogovori o obsegu pregleda.</p></details>
+      <details><summary>Ali potrebujem varnostno kopijo?</summary><p>Če je naprava še dostopna, pred posegom kopiraj pomembne datoteke na drug nosilec. Če podatkov ne moreš odpreti, to omeni ob opisu težave in ne izvajaj dodatnih posegov na slepo.</p></details>
+      <details><summary>Ali je cena iz cenika končna?</summary><p>Ne. Cene so izmišljene in informativne. V načrtovanem postopku bi se po pregledu naprave dogovorili o posegu in strošku; rezervni deli in licence niso vključeni.</p></details>
+      <details><summary>Ali lahko prek te strani rezerviram termin?</summary><p>Ne. Stran je študentski projekt, obrazec pa prikazuje vnos in preverjanje podatkov. Ne pošilja povpraševanj in ne rezervira terminov.</p></details>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner">
+    <div><div class="footer-name">ByteFix</div><p>Izmišljeno podjetje · Študentski projekt KIDS · 2026</p></div>
+    <nav class="footer-links" aria-label="Povezave v nogi"><a href="storitve.html">Storitve</a><a href="cenik.html">Cenik</a><a href="kontakt.html">Kontakt</a></nav>
+  </div></footer>
+</body>
+</html>
