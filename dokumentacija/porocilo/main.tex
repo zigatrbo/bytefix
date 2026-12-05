@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\fi
+\usepackage[slovene]{babel}
+\usepackage{geometry,graphicx,tabularx,booktabs,xcolor,float}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\usepackage{xurl}
+\geometry{margin=23mm}
+\graphicspath{{../slike/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\figurename}{Slika}
+\hypersetup{pdftitle={ByteFix: izdelava in objava spletne strani},pdfauthor={Žiga Trbovšek, Leo Dragić, Anže Pečak}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{25mm}
+{\large KIDS -- skupinski projekt\par}
+\vspace{16mm}
+{\Huge\bfseries ByteFix\par}
+\vspace{8mm}
+{\LARGE Izdelava in objava spletne strani\par}
+\vspace{7mm}
+{\large Tehnična dokumentacija in navodila za uporabo\par}
+\vfill
+{\large Žiga Trbovšek\\Leo Dragić\\Anže Pečak\par}
+\vspace{15mm}
+{5. december 2026\par}
+\vspace{10mm}
+\end{titlepage}
+\tableofcontents
+\newpage
+
+\section{Opis projekta}
+ByteFix je izmišljeno podjetje iz Maribora, ki nudi servis računalnikov in osnovno IT podporo posameznikom ter manjšim podjetjem. Spletna stran obiskovalcu pomaga najti ustrezno storitev, preveriti okvirno ceno in odpreti kontaktni obrazec.
+
+Pri izdelavi smo izhajali iz gradiva prejšnje naloge: dokumenta \texttt{FUNKCIONALNOSTI.md}, štirih žičnih modelov in pregleda obstoječih rešitev. Ohranili smo štiri načrtovane strani, razporeditev glavnih sklopov ter navigacijo. Žični modeli so v korenu repozitorija, zato jih lahko primerjamo s končno izvedbo.
+
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+Datoteka & Vsebina in vloga\\
+\midrule
+\texttt{index.html} & Domov: uvod, ilustracija, glavne storitve in trije koraki servisa.\\
+\texttt{storitve.html} & Štiri skupine storitev s kratkimi opisi in povezavami na ustrezne cene.\\
+\texttt{cenik.html} & Tabela informativnih cen, obseg storitev in prehod do kontakta.\\
+\texttt{kontakt.html} & O podjetju, predstavitveni kontakti, obrazec in pogosta vprašanja.\\
+\bottomrule
+\end{tabularx}
+
+Podjetje, kontaktni podatki in cene so izmišljeni. Stran ne ponuja dejanskih rezervacij, plačil ali pošiljanja sporočil. Kontaktni obrazec prikazuje vnos in preverjanje podatkov. Ta omejitev je zapisana tudi na sami strani.
+
+\section{Tehnični del}
+\subsection{Struktura projekta}
+\begin{tabularx}{\linewidth}{l X}
+\toprule
+Mapa oziroma datoteka & Namen\\
+\midrule
+\texttt{*.html} & Štiri samostojne vsebinske strani.\\
+\texttt{assets/css/style.css} & Skupne barve, pisava, postavitve in prilagoditve za telefon.\\
+\texttt{assets/js/kontakt.js} & Potrditev veljavnega demo vnosa brez pošiljanja.\\
+\texttt{assets/img/} & Lastna ilustracija servisa in ikona strani v obliki SVG.\\
+\texttt{.github/workflows/pages.yml} & Samodejno preverjanje, priprava in objava strani.\\
+\texttt{scripts/preveri-stran.py} & Preverjanje datotek, povezav, sider in osnovne strukture HTML.\\
+\texttt{dokumentacija/porocilo/} & Izvorni \texttt{main.tex} in preveden \texttt{main.pdf}.\\
+\texttt{dokumentacija/slike/} & Posnetki zaslona vseh štirih strani na računalniku in telefonu.\\
+\texttt{dokumentacija/PREVERJANJE.md} & Rezultati preverjanja in dokaz objave.\\
+\texttt{.gitignore} & Izključitev začasnih datotek LaTeX, sistemskih datotek in lokalnih orodij.\\
+\texttt{.gitattributes} & Dogovor o koncih vrstic in binarnih datotekah.\\
+\texttt{README.md} & Povezavi do strani in repozitorija ter navodila za zagon.\\
+\texttt{nacrt-izvedbe.md} & Povezava med načrtom, oblikovanjem in preverjanjem.\\
+\texttt{NAVODILA-ZA-EKIPO.md} & Postopek dela na lastnih vejah in preverjanje prispevkov članov.\\
+\texttt{oddaja.txt} & Povezava do repozitorija za oddajo v e-učilnico.\\
+\bottomrule
+\end{tabularx}
+
+Gradivo prejšnje naloge (\texttt{PREGLED\_RESITEV.tex}, PDF, primeri ponudnikov, \texttt{FUNKCIONALNOSTI.md} in slike \texttt{wireframe\_*.png}) je ohranjeno. V objavo Pages vključimo samo štiri strani in mapo \texttt{assets}; razvojna orodja in poročila ostanejo v repozitoriju.
+
+\subsection{Povezanost strani}
+Na vsaki strani sta enaka glava z logotipom in glavna navigacija: Domov, Storitve, Cenik ter O nas in kontakt. Trenutna stran je podčrtana in označena z \texttt{aria-current="page"}. Logotip vedno vodi na začetno stran. V nogi so še povezave na storitve, cenik in kontakt.
+
+Običajna pot obiskovalca je:
+\begin{center}
+Domov $\rightarrow$ Storitve $\rightarrow$ Cenik $\rightarrow$ Kontakt.
+\end{center}
+Povezave pri storitvah odprejo ustrezno vrstico v ceniku s pomočjo sider, na primer \path{cenik.html#diagnostika}. Gumbi za stik odprejo \path{kontakt.html#obrazec}. Relativne poti omogočajo delovanje v podmapi GitHub Pages in pri lokalnem odpiranju.
+
+\subsection{Uporabljene tehnologije in orodja}
+Uporabili smo HTML5 za vsebino, CSS3 za oblikovanje in kratek JavaScript za obvestilo obrazca. Postavitev uporablja CSS Grid in Flexbox. Pri ožjem zaslonu se stolpci zložijo, navigacija ostane vidna, tabela pa se prilagodi širini. Uporabili smo sistemsko pisavo, zato zunanjih pisav ni treba nalagati.
+
+Git CLI uporabljamo za kloniranje, veje, commite, združevanje in push. GitHub hrani repozitorij, GitHub Actions izvaja objavo, GitHub Pages pa gosti statične datoteke. Pythonov skript preveri lokalne povezave; brskalnik Chromium s Playwrightom je bil uporabljen za preizkus prikaza in posnetke zaslona. Poročilo je pripravljeno v LaTeXu in prevedeno s Tectonicom. Pri pripravi izvedbe in preverjanju je bil uporabljen pomočnik Codex.
+
+\subsection{Prenos in lokalni zagon}
+V terminalu izvedemo:
+\begin{verbatim}
+git clone https://github.com/zigatrbo/bytefix.git
+cd bytefix
+\end{verbatim}
+Nato v upravljalniku datotek odpremo \texttt{index.html} z brskalnikom. Za ogled strani niso potrebni Node.js, Python ali namestitev knjižnic.
+
+Druga možnost je lokalni strežnik, če imamo nameščen Python:
+\begin{verbatim}
+python -m http.server 8000
+\end{verbatim}
+V brskalniku odpremo \url{http://localhost:8000}. Strežnik ustavimo s Ctrl+C. Preverjanje statičnih povezav zaženemo z:
+\begin{verbatim}
+python scripts/preveri-stran.py
+\end{verbatim}
+
+Za ponovno prevajanje dokumentacije iz korena projekta izvedemo:
+\begin{verbatim}
+tectonic dokumentacija/porocilo/main.tex
+\end{verbatim}
+Slike morajo ostati v mapi \texttt{dokumentacija/slike}. Končni PDF oddamo skupaj z izvorno datoteko; pomožne datoteke izloči \texttt{.gitignore}.
+
+\subsection{Delo z Gitom}
+Novo izvedbo pripravljamo na Žigovi veji \texttt{ziga}. Spremembe so razdeljene po vsebini: strani in CSS; preverjanje obrazca in povezav; objava in dokumentacija. Ob zaključku jih z običajnim merge commitom združimo v \texttt{main} in pošljemo na GitHub. Zgodovine prejšnjih nalog ne prepisujemo.
+
+Vsak član mora svoj del dejansko pregledati, spremeniti na svoji veji in objaviti pod svojim računom. Ob začetnem pregledu sta imela Leo in Anže vsak po dva commita, pri čemer je bil eden združitveni. To še ne dokazuje treh lastnih vsebinskih commitov za to nalogo. Konkretna navodila in opravila za dopolnitev so v \texttt{NAVODILA-ZA-EKIPO.md}. Avtorjev drugih članov ne ponarejamo.
+
+Če se pri združevanju pojavi konflikt, pregledamo označene dele, ohranimo dogovorjeno vsebino, odstranimo oznake konflikta ter izvedemo \texttt{git add} in \texttt{git commit}. Pred pushom ponovno preverimo stran. Dejanski rezultat združevanja je zapisan v \texttt{PREVERJANJE.md}.
+
+\subsection{Samodejna objava}
+Potek v \texttt{.github/workflows/pages.yml} se sproži ob spremembi HTML na veji \texttt{main}, poleg tega pa še ob spremembah v \texttt{assets}, skriptu za preverjanje in datoteki poteka. Možen je tudi ročni zagon.
+
+GitHub Actions prevzame datoteke, preveri povezave in pripravi mapo \texttt{\_site}. Vanjo kopira HTML in \texttt{assets}, doda \texttt{.nojekyll}, naloži artefakt in ga objavi na GitHub Pages. Pri statični strani gradnja pomeni pripravo teh datotek; prevajanje ogrodja ni potrebno. Koraki sledijo uradni dokumentaciji GitHub \cite{pages}.
+
+Objava potrebuje dovoljenja \texttt{contents: read}, \texttt{pages: write} in \texttt{id-token: write}. V nastavitvah repozitorija mora biti izbran način objave GitHub Actions. Povezava je \url{https://zigatrbo.github.io/bytefix/}. Dokaz uspešnega zagona in preverjanja spremembe po pushu je v \path{dokumentacija/PREVERJANJE.md}.
+
+\newpage
+\section{Navodila za uporabo}
+\subsection{Začetna stran}
+Na začetni strani obiskovalec prebere kratek opis servisa in izbere \emph{Preglej storitve} ali \emph{Kontaktiraj nas}. Tri kartice vodijo do opisov diagnostike, popravil in IT podpore. Pod njimi so trije koraki servisnega postopka. Gumb \emph{Poglej cenik} odpre cene. Razporeditev prikazuje slika~\ref{fig:domov}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=178mm,keepaspectratio]{index-1440.png}
+\caption{Začetna stran ByteFix: uvod, glavne storitve in postopek servisa. Lastni posnetek celotne strani pri širini 1440 px, 5.~12.~2026.}
+\label{fig:domov}
+\end{figure}
+
+\newpage
+\subsection{Storitve}
+Obiskovalec izbere eno od štirih področij: diagnostika, popravila, nadgradnje in IT podpora. Kratek opis in seznam primerov mu pomagata oceniti, ali storitev ustreza težavi. Povezava pod opisom vodi do ustrezne cene, gumb na dnu pa do kontakta. Slika~\ref{fig:storitve} prikazuje mrežo štirih storitev, ki sledi žičnemu modelu WF02.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=178mm,keepaspectratio]{storitve-1440.png}
+\caption{Stran Storitve s štirimi področji pomoči in povezavami do cenika. Lastni posnetek, širina 1440 px, 5.~12.~2026.}
+\label{fig:storitve}
+\end{figure}
+
+\newpage
+\subsection{Cenik}
+V tabeli so ime storitve, opis obsega in informativna cena. Vsebina ter cene sledijo WF03: diagnostika od 20 EUR, čiščenje od 25 EUR, nadgradnja od 30 EUR, namestitev sistema od 40 EUR in IT podpora od 25 EUR na uro. Pod tabelo je razloženo, da so cene izmišljene in da deli ter licence niso vključeni. Obiskovalec lahko odpre povpraševanje ali se vrne na storitve. Cenik je prikazan na sliki~\ref{fig:cenik}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=178mm,keepaspectratio]{cenik-1440.png}
+\caption{Informativni cenik z obsegom posamezne storitve in prehodom na kontakt. Lastni posnetek, širina 1440 px, 5.~12.~2026.}
+\label{fig:cenik}
+\end{figure}
+
+\newpage
+\subsection{O nas in kontakt}
+Obiskovalec prebere predstavitev podjetja ter poišče predstavitvene kontakte in delovni čas. V obrazec vnese ime, e-pošto in opis težave; storitev lahko izbere s seznama. Polja z zvezdico so obvezna. S klikom na \emph{Preveri vnos (demo)} brskalnik preveri manjkajoče vnose in zapis e-pošte.
+
+Pri veljavnem vnosu se prikaže obvestilo, da je preverjanje uspelo in da sporočilo ni bilo poslano. Po spremembi polja potrditev izgine. Podatki se ne pošiljajo v omrežje in se ne zapisujejo v shrambo brskalnika. Če je JavaScript izključen, ostane gumb onemogočen in prikaže se pojasnilo. Pogosta vprašanja se odpirajo s klikom na vprašanje ali s tipkovnico. Celotno stran prikazuje slika~\ref{fig:kontakt}.
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth,height=160mm,keepaspectratio]{kontakt-1440.png}
+\caption{Stran O nas in kontakt z demo obrazcem in pogostimi vprašanji. Lastni posnetek, širina 1440 px, 5.~12.~2026.}
+\label{fig:kontakt}
+\end{figure}
+
+\newpage
+\section{Preverjanje in omejitve}
+Preizkusili smo vse štiri strani pri velikostih okna 1440 $\times$ 900, 390 $\times$ 844 in 320 $\times$ 800 px. Preverjene so bile navigacija, slike, sidra, manjkajoče datoteke in vodoravno prelivanje. Pot Domov--Storitve--Cenik--Kontakt je bila preizkušena tudi s kliki.
+
+S tipkovnico smo preverili dostop do povezave za preskok na vsebino. Povezave in polja imajo vidno obrobo fokusa, polja imajo povezane oznake, tabela pa naslove vrstic in stolpcev. Preverili smo prazna obvezna polja, napačen e-naslov, veljaven demo vnos, ponoven popravek podatkov in odpiranje odgovorov. Pri potrditvi obrazca ni bilo omrežnih zahtev ali zapisov v lokalno shrambo. To je osnovno preverjanje, ne neodvisna certifikacija dostopnosti.
+
+Na telefonu se vsebina zloži v en stolpec, kot prikazuje slika~\ref{fig:mobilno}. Posnetki vseh štirih mobilnih strani so dodatno shranjeni v repozitoriju.
+\begin{figure}[H]
+\centering
+\includegraphics[width=48mm,height=125mm,keepaspectratio]{cenik-390.png}
+\caption{Cenik pri širini 390 px. Navigacija, tabela in gumb ostanejo dosegljivi. Lastni posnetek, 5.~12.~2026.}
+\label{fig:mobilno}
+\end{figure}
+Stran je statična predstavitev. Ne vsebuje računov, rezervacij, plačevanja ali dejanske servisne podpore. Pred oddajo je treba preveriti tudi osebne prispevke vseh članov. En član odda datoteko \texttt{oddaja.txt} s povezavo do repozitorija v e-učilnico.
+
+\begin{thebibliography}{9}
+\bibitem{pages} GitHub Docs. \emph{Deploying your website automatically}. \url{https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically}. Dostop: 5.~12.~2026.
+\bibitem{projekt} ByteFix. \emph{Repozitorij skupinskega projekta KIDS}. \url{https://github.com/zigatrbo/bytefix}. Gradivo prejšnje naloge: funkcionalnosti, žični modeli in pregled rešitev.
+\end{thebibliography}
+\end{document}
