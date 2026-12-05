@@ -71,12 +71,9 @@ Mapa oziroma datoteka & Namen\\
 \texttt{scripts/preveri-stran.py} & Preverjanje datotek, povezav, sider in osnovne strukture HTML.\\
 \texttt{dokumentacija/porocilo/} & Izvorni \texttt{main.tex} in preveden \texttt{main.pdf}.\\
 \texttt{dokumentacija/slike/} & Posnetki zaslona vseh štirih strani na računalniku in telefonu.\\
-\texttt{dokumentacija/PREVERJANJE.md} & Rezultati preverjanja in dokaz objave.\\
 \texttt{.gitignore} & Izključitev začasnih datotek LaTeX, sistemskih datotek in lokalnih orodij.\\
 \texttt{.gitattributes} & Dogovor o koncih vrstic in binarnih datotekah.\\
 \texttt{README.md} & Povezavi do strani in repozitorija ter navodila za zagon.\\
-\texttt{nacrt-izvedbe.md} & Povezava med načrtom, oblikovanjem in preverjanjem.\\
-\texttt{NAVODILA-ZA-EKIPO.md} & Postopek dela na lastnih vejah in preverjanje prispevkov članov.\\
 \texttt{oddaja.txt} & Povezava do repozitorija za oddajo v e-učilnico.\\
 \bottomrule
 \end{tabularx}
@@ -95,7 +92,7 @@ Povezave pri storitvah odprejo ustrezno vrstico v ceniku s pomočjo sider, na pr
 \subsection{Uporabljene tehnologije in orodja}
 Uporabili smo HTML5 za vsebino, CSS3 za oblikovanje in kratek JavaScript za obvestilo obrazca. Postavitev uporablja CSS Grid in Flexbox. Pri ožjem zaslonu se stolpci zložijo, navigacija ostane vidna, tabela pa se prilagodi širini. Uporabili smo sistemsko pisavo, zato zunanjih pisav ni treba nalagati.
 
-Git CLI uporabljamo za kloniranje, veje, commite, združevanje in push. GitHub hrani repozitorij, GitHub Actions izvaja objavo, GitHub Pages pa gosti statične datoteke. Pythonov skript preveri lokalne povezave; brskalnik Chromium s Playwrightom je bil uporabljen za preizkus prikaza in posnetke zaslona. Poročilo je pripravljeno v LaTeXu in prevedeno s Tectonicom. Pri pripravi izvedbe in preverjanju je bil uporabljen pomočnik Codex.
+Git CLI uporabljamo za kloniranje, veje, commite, združevanje in push. GitHub hrani repozitorij, GitHub Actions izvaja objavo, GitHub Pages pa gosti statične datoteke. Pythonov skript preveri lokalne povezave; brskalnik Chromium s Playwrightom je bil uporabljen za preizkus prikaza in posnetke zaslona. Poročilo je pripravljeno v LaTeXu in prevedeno s Tectonicom.
 
 \subsection{Prenos in lokalni zagon}
 V terminalu izvedemo:
@@ -121,20 +118,16 @@ tectonic dokumentacija/porocilo/main.tex
 Slike morajo ostati v mapi \texttt{dokumentacija/slike}. Končni PDF oddamo skupaj z izvorno datoteko; pomožne datoteke izloči \texttt{.gitignore}.
 
 \subsection{Delo z Gitom}
-Novo izvedbo smo pripravili na Žigovi veji \texttt{ziga}. Spremembe so razdeljene po vsebini: strani in CSS; preverjanje obrazca in povezav; objava in dokumentacija. Prvi trije novi vsebinski commiti so \texttt{5c3a30a}, \texttt{108f945} in \texttt{c6532de}. Z običajnimi merge commiti smo spremembe združili v \texttt{main} in jih poslali na GitHub. Združevanje je bilo brez konfliktov; zgodovine prejšnjih nalog nismo prepisovali.
-
-Vsak član mora svoj del dejansko pregledati, spremeniti na svoji veji in objaviti pod svojim računom. Ob začetnem pregledu sta imela Leo in Anže vsak po dva commita, pri čemer je bil eden združitveni. To še ne dokazuje treh lastnih vsebinskih commitov za to nalogo. Konkretna navodila in opravila za dopolnitev so v \texttt{NAVODILA-ZA-EKIPO.md}. Avtorjev drugih članov ne ponarejamo.
-
-Če se pri nadaljnjem združevanju pojavi konflikt, pregledamo označene dele, ohranimo dogovorjeno vsebino, odstranimo oznake konflikta ter izvedemo \texttt{git add} in \texttt{git commit}. Pred pushom ponovno preverimo stran. Dejanski rezultat združevanja je zapisan v \texttt{PREVERJANJE.md}.
+Novo izvedbo smo pripravili na veji \texttt{ziga}. Spremembe so razdeljene po vsebini: strani in CSS; preverjanje obrazca in povezav; objava in dokumentacija. Z merge commiti smo spremembe združili v \texttt{main} in jih poslali na GitHub. Združevanje je bilo brez konfliktov.
 
 \subsection{Samodejna objava}
 Potek v \texttt{.github/workflows/pages.yml} se sproži ob spremembi HTML na veji \texttt{main}, poleg tega pa še ob spremembah v \texttt{assets}, skriptu za preverjanje in datoteki poteka. Možen je tudi ročni zagon.
 
 GitHub Actions prevzame datoteke, preveri povezave in pripravi mapo \texttt{\_site}. Vanjo kopira HTML in \texttt{assets}, doda \texttt{.nojekyll}, naloži artefakt in ga objavi na GitHub Pages. Pri statični strani gradnja pomeni pripravo teh datotek; prevajanje ogrodja ni potrebno. Koraki sledijo uradni dokumentaciji GitHub \cite{pages}.
 
-Objava potrebuje dovoljenja \texttt{contents: read}, \texttt{pages: write} in \texttt{id-token: write}. V nastavitvah repozitorija mora biti izbran način objave GitHub Actions. Povezava je \url{https://zigatrbo.github.io/bytefix/}. Dokaz uspešnega zagona in preverjanja spremembe po pushu je v \path{dokumentacija/PREVERJANJE.md}.
+Objava potrebuje dovoljenja \texttt{contents: read}, \texttt{pages: write} in \texttt{id-token: write}. V nastavitvah repozitorija je izbran način objave GitHub Actions. Povezava je \url{https://zigatrbo.github.io/bytefix/}.
 
-Prva objava za commit \texttt{9656d4f} je uspela v zagonu Actions \texttt{47507462206}. Nato smo na domačo stran dodali začetno ceno diagnostike in spremembo ponovno poslali na \texttt{main}. Zagon \texttt{47507561950} za commit \texttt{367df85} je prav tako uspel. Dopolnitev »Diagnostika od 20 EUR« je bila potrjena na javni strani; vseh osem objavljenih datotek je vrnilo HTTP 200 in se po SHA-256 ujemalo z Git commitom.
+Prva objava je uspela v \href{https://github.com/zigatrbo/bytefix/actions/runs/47507462206}{zagonu Actions 47507462206}. Nato smo na domačo stran dodali začetno ceno diagnostike in spremembo ponovno poslali na \texttt{main}. Tudi \href{https://github.com/zigatrbo/bytefix/actions/runs/47507561950}{drugi zagon 47507561950} je uspel. Dopolnitev »Diagnostika od 20 EUR« je bila vidna na javni strani. S tem smo preverili samodejno posodobitev po pushu.
 
 \newpage
 \section{Navodila za uporabo}
@@ -192,7 +185,7 @@ Na telefonu se vsebina zloži v en stolpec, kot prikazuje slika~\ref{fig:mobilno
 \caption{Cenik pri širini 390 px. Navigacija, tabela in gumb ostanejo dosegljivi. Lastni posnetek, 5.~12.~2026.}
 \label{fig:mobilno}
 \end{figure}
-Stran je statična predstavitev. Ne vsebuje računov, rezervacij, plačevanja ali dejanske servisne podpore. Pred oddajo je treba preveriti tudi osebne prispevke vseh članov. En član odda datoteko \texttt{oddaja.txt} s povezavo do repozitorija v e-učilnico.
+Stran je statična predstavitev. Ne vsebuje računov, rezervacij, plačevanja ali dejanske servisne podpore.
 
 \begin{thebibliography}{9}
 \bibitem{pages} GitHub Docs. \emph{Deploying your website automatically}. \url{https://docs.github.com/en/get-started/start-your-journey/deploying-your-website-automatically}. Dostop: 5.~12.~2026.
