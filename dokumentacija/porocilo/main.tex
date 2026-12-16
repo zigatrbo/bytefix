@@ -91,6 +91,17 @@ Domov $\rightarrow$ Storitve $\rightarrow$ Cenik $\rightarrow$ Kontakt.
 
 Povezave pri storitvah odprejo ustrezno vrstico v ceniku s pomočjo sider, na primer \path{cenik.html#diagnostika}. Gumbi za stik odprejo \path{kontakt.html#obrazec}. Relativne poti omogočajo delovanje v podmapi GitHub Pages in pri lokalnem odpiranju.
 
+\subsection{Skladnost z žičnimi modeli in razlike}
+Izvedba sledi žičnim modelom WF01--WF04:
+\begin{itemize}
+  \item \textbf{Domov (\texttt{index.html}, WF01):} uvod s sliko (ilustracijo servisa), tri kartice glavnih storitev in trije koraki servisnega postopka.
+  \item \textbf{Storitve (\texttt{storitve.html}, WF02):} na računalniku mreža $2 \times 2$, na telefonu en stolpec.
+  \item \textbf{Cenik (\texttt{cenik.html}, WF03):} tabela s tremi stolpci (storitev, opis obsega in informativna cena) ter povezava na kontakt.
+  \item \textbf{Kontakt (\texttt{kontakt.html}, WF04):} kontaktni podatki in obrazec v dveh stolpcih, na telefonu v enem stolpcu.
+\end{itemize}
+
+V primerjavi s črno-belimi žičnimi modeli smo v končni izvedbi dodali barvno shemo (temno modra, zelena in svetla ozadja za boljšo berljivost ter ločevanje sklopov), lastno SVG ilustracijo servisa na začetni strani in odzivno prilagoditev ožjim zaslonom (vključno z višjimi dotikalnimi površinami v navigaciji in nogi).
+
 \subsection{Uporabljene tehnologije in orodja}
 Uporabili smo HTML5 za vsebino, CSS3 za oblikovanje in kratek JavaScript za obvestilo obrazca. Postavitev uporablja CSS Grid in Flexbox. Pri ožjem zaslonu se stolpci zložijo, navigacija ostane vidna, tabela pa se prilagodi širini. Uporabili smo sistemsko pisavo, zato zunanjih pisav ni treba nalagati.
 
@@ -123,6 +134,8 @@ Slike morajo ostati v mapi \texttt{dokumentacija/slike}. Končni PDF oddamo skup
 Osnovno izvedbo smo pripravili na veji \texttt{ziga}. Spremembe so razdeljene po vsebini: strani in CSS; preverjanje obrazca in povezav; objava in dokumentacija. Z merge commiti smo spremembe združili v \texttt{main} in jih poslali na GitHub. Združevanje prvotne izvedbe je bilo brez konfliktov.
 
 Na veji \texttt{leo} smo dodatno razširili opise storitev s konkretnimi primeri težav, izboljšali pojasnila v ceniku in dopolnili navodila pri kontaktnem obrazcu. Dopolnili smo tudi dokumentacijo z navodili in konkretnim primerom uporabe spletne strani.
+
+Na veji \texttt{apecak} smo izboljšali dotikalne površine navigacijskih povezav in povezav v nogi (najmanj 44~px višine), preverili mobilni prikaz pri širinah 390 in 320~px ter dopolnili opis skladnosti z žičnimi modeli in končne posnetke zaslona.
 
 \subsection{Samodejna objava}
 Potek v \texttt{.github/workflows/pages.yml} se sproži ob spremembi HTML na veji \texttt{main}, poleg tega pa še ob spremembah v \texttt{assets}, skriptu za preverjanje in datoteki poteka. Možen je tudi ročni zagon.
