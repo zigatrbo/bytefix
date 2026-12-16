@@ -19,6 +19,7 @@
 \setlength{\emergencystretch}{2em}
 \renewcommand{\figurename}{Slika}
 \hypersetup{pdftitle={ByteFix: izdelava in objava spletne strani},pdfauthor={Žiga Trbovšek, Leo Dragić, Anže Pečak}}
+
 \begin{document}
 \begin{titlepage}
 \centering
@@ -49,8 +50,8 @@ Pri izdelavi smo izhajali iz gradiva prejšnje naloge: dokumenta \texttt{FUNKCIO
 Datoteka & Vsebina in vloga\\
 \midrule
 \texttt{index.html} & Domov: uvod, ilustracija, glavne storitve in trije koraki servisa.\\
-\texttt{storitve.html} & Štiri skupine storitev s kratkimi opisi in povezavami na ustrezne cene.\\
-\texttt{cenik.html} & Tabela informativnih cen, obseg storitev in prehod do kontakta.\\
+\texttt{storitve.html} & Štiri skupine storitev s konkretnimi primeri težav, opisi in povezavami na ustrezne cene.\\
+\texttt{cenik.html} & Tabela informativnih cen, obseg storitev, pojasnila stroškov in prehod do kontakta.\\
 \texttt{kontakt.html} & O podjetju, predstavitveni kontakti, obrazec in pogosta vprašanja.\\
 \bottomrule
 \end{tabularx}
@@ -87,6 +88,7 @@ Običajna pot obiskovalca je:
 \begin{center}
 Domov $\rightarrow$ Storitve $\rightarrow$ Cenik $\rightarrow$ Kontakt.
 \end{center}
+
 Povezave pri storitvah odprejo ustrezno vrstico v ceniku s pomočjo sider, na primer \path{cenik.html#diagnostika}. Gumbi za stik odprejo \path{kontakt.html#obrazec}. Relativne poti omogočajo delovanje v podmapi GitHub Pages in pri lokalnem odpiranju.
 
 \subsection{Uporabljene tehnologije in orodja}
@@ -118,7 +120,9 @@ tectonic dokumentacija/porocilo/main.tex
 Slike morajo ostati v mapi \texttt{dokumentacija/slike}. Končni PDF oddamo skupaj z izvorno datoteko; pomožne datoteke izloči \texttt{.gitignore}.
 
 \subsection{Delo z Gitom}
-Novo izvedbo smo pripravili na veji \texttt{ziga}. Spremembe so razdeljene po vsebini: strani in CSS; preverjanje obrazca in povezav; objava in dokumentacija. Z merge commiti smo spremembe združili v \texttt{main} in jih poslali na GitHub. Združevanje je bilo brez konfliktov.
+Osnovno izvedbo smo pripravili na veji \texttt{ziga}. Spremembe so razdeljene po vsebini: strani in CSS; preverjanje obrazca in povezav; objava in dokumentacija. Z merge commiti smo spremembe združili v \texttt{main} in jih poslali na GitHub. Združevanje prvotne izvedbe je bilo brez konfliktov.
+
+Na veji \texttt{leo} smo dodatno razširili opise storitev s konkretnimi primeri težav, izboljšali pojasnila v ceniku in dopolnili navodila pri kontaktnem obrazcu. Dopolnili smo tudi dokumentacijo z navodili in konkretnim primerom uporabe spletne strani.
 
 \subsection{Samodejna objava}
 Potek v \texttt{.github/workflows/pages.yml} se sproži ob spremembi HTML na veji \texttt{main}, poleg tega pa še ob spremembah v \texttt{assets}, skriptu za preverjanje in datoteki poteka. Možen je tudi ročni zagon.
@@ -133,6 +137,7 @@ Prva objava je uspela v \href{https://github.com/zigatrbo/bytefix/actions/runs/4
 \section{Navodila za uporabo}
 \subsection{Začetna stran}
 Na začetni strani obiskovalec prebere kratek opis servisa in izbere \emph{Preglej storitve} ali \emph{Kontaktiraj nas}. Tri kartice vodijo do opisov diagnostike, popravil in IT podpore. Pod njimi so trije koraki servisnega postopka. Gumb \emph{Poglej cenik} odpre cene. Razporeditev prikazuje slika~\ref{fig:domov}.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth,height=178mm,keepaspectratio]{index-1440.png}
@@ -142,49 +147,79 @@ Na začetni strani obiskovalec prebere kratek opis servisa in izbere \emph{Pregl
 
 \newpage
 \subsection{Storitve}
-Obiskovalec izbere eno od štirih področij: diagnostika, popravila, nadgradnje in IT podpora. Kratek opis in seznam primerov mu pomagata oceniti, ali storitev ustreza težavi. Povezava pod opisom vodi do ustrezne cene, gumb na dnu pa do kontakta. Slika~\ref{fig:storitve} prikazuje mrežo štirih storitev, ki sledi žičnemu modelu WF02.
+Obiskovalec izbere eno od štirih področij: diagnostika, popravila, nadgradnje in IT podpora. Opisi vsebujejo konkretne primere težav, kot so počasno delovanje računalnika, pregrevanje, okvara diska ali težave s tiskalnikom.
+
+Pri diagnostiki obiskovalec izve, da po pregledu naprave dobi pojasnilo ugotovitev, predlog rešitve in okvirno oceno stroška popravila. Povezava pod posamezno storitvijo vodi do ustrezne cene, gumb na dnu pa do kontaktnega obrazca. Slika~\ref{fig:storitve} prikazuje mrežo štirih storitev, ki sledi žičnemu modelu WF02.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=178mm,keepaspectratio]{storitve-1440.png}
+\includegraphics[width=\linewidth,height=165mm,keepaspectratio]{storitve-1440.png}
 \caption{Stran Storitve s štirimi področji pomoči in povezavami do cenika. Lastni posnetek, širina 1440 px, 5.~12.~2026.}
 \label{fig:storitve}
 \end{figure}
 
 \newpage
 \subsection{Cenik}
-V tabeli so ime storitve, opis obsega in informativna cena. Vsebina ter cene sledijo WF03: diagnostika od 20 EUR, čiščenje od 25 EUR, nadgradnja od 30 EUR, namestitev sistema od 40 EUR in IT podpora od 25 EUR na uro. Pod tabelo je razloženo, da so cene izmišljene in da deli ter licence niso vključeni. Obiskovalec lahko odpre povpraševanje ali se vrne na storitve. Cenik je prikazan na sliki~\ref{fig:cenik}.
+V tabeli so ime storitve, opis obsega in informativna cena. Vsebina ter cene sledijo WF03: diagnostika od 20 EUR, čiščenje od 25 EUR, nadgradnja od 30 EUR, namestitev sistema od 40 EUR in IT podpora od 25 EUR na uro.
+
+Pod tabelo je pojasnjena razlika med ceno dela, rezervnimi deli in programskimi licencami. Na primer, začetna cena vgradnje SSD-ja znaša 30 EUR, cena samega SSD-ja pa ni vključena. Vse cene so izmišljene in informativne. Obiskovalec lahko odpre povpraševanje ali se vrne na storitve. Cenik je prikazan na sliki~\ref{fig:cenik}.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=178mm,keepaspectratio]{cenik-1440.png}
+\includegraphics[width=\linewidth,height=165mm,keepaspectratio]{cenik-1440.png}
 \caption{Informativni cenik z obsegom posamezne storitve in prehodom na kontakt. Lastni posnetek, širina 1440 px, 5.~12.~2026.}
 \label{fig:cenik}
 \end{figure}
 
 \newpage
 \subsection{O nas in kontakt}
-Obiskovalec prebere predstavitev podjetja ter poišče predstavitvene kontakte in delovni čas. V obrazec vnese ime, e-pošto in opis težave; storitev lahko izbere s seznama. Polja z zvezdico so obvezna. S klikom na \emph{Preveri vnos (demo)} brskalnik preveri manjkajoče vnose in zapis e-pošte.
+Obiskovalec prebere predstavitev podjetja ter poišče predstavitvene kontakte in delovni čas. V obrazec vnese izmišljeno ime, e-pošto in opis težave. Storitev lahko izbere s seznama.
+
+Pri opisu težave je priporočljivo navesti vrsto in model naprave, operacijski sistem, čas nastanka težave, morebitna sporočila o napakah in že preizkušene rešitve. Dodatna navodila in primer opisa so na voljo med pogostimi vprašanji.
+
+Polja z zvezdico so obvezna. S klikom na \emph{Preveri vnos (demo)} brskalnik preveri manjkajoče vnose in zapis e-pošte.
 
 Pri veljavnem vnosu se prikaže obvestilo, da je preverjanje uspelo in da sporočilo ni bilo poslano. Po spremembi polja potrditev izgine. Podatki se ne pošiljajo v omrežje in se ne zapisujejo v shrambo brskalnika. Če je JavaScript izključen, ostane gumb onemogočen in prikaže se pojasnilo. Pogosta vprašanja se odpirajo s klikom na vprašanje ali s tipkovnico. Celotno stran prikazuje slika~\ref{fig:kontakt}.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth,height=160mm,keepaspectratio]{kontakt-1440.png}
+\includegraphics[width=\linewidth,height=145mm,keepaspectratio]{kontakt-1440.png}
 \caption{Stran O nas in kontakt z demo obrazcem in pogostimi vprašanji. Lastni posnetek, širina 1440 px, 5.~12.~2026.}
 \label{fig:kontakt}
 \end{figure}
 
 \newpage
+\subsection{Primer uporabe spletne strani}
+Obiskovalec ima težavo s prenosnikom, ki se počasi zaganja in občasno zamrzne.
+
+\begin{enumerate}
+  \item Na začetni strani klikne gumb \emph{Preglej storitve}.
+  \item Med štirimi storitvami izbere diagnostiko, saj vzrok težave še ni znan.
+  \item Klikne povezavo \emph{Poglej ceno diagnostike} in preveri informativno začetno ceno 20 EUR.
+  \item Na ceniku klikne \emph{Odpri povpraševanje}.
+  \item V predstavitveni obrazec vnese izmišljeno ime, elektronski naslov, izbere diagnostiko in opiše težavo s prenosnikom.
+  \item Klikne \emph{Preveri vnos (demo)}.
+\end{enumerate}
+
+Če so obvezna polja pravilno izpolnjena, se prikaže obvestilo, da je vnos veljaven, vendar sporočilo ni bilo poslano in podatki niso bili shranjeni. S tem je predstavitveni postopek zaključen.
+
+\newpage
 \section{Preverjanje in omejitve}
-Preizkusili smo vse štiri strani pri velikostih okna 1440 $\times$ 900, 390 $\times$ 844 in 320 $\times$ 800 px. Preverjene so bile navigacija, slike, sidra, manjkajoče datoteke in vodoravno prelivanje. Pot Domov--Storitve--Cenik--Kontakt je bila preizkušena tudi s kliki.
+Pri prvotni izvedbi smo preizkusili vse štiri strani pri velikostih okna 1440 $\times$ 900, 390 $\times$ 844 in 320 $\times$ 800 px. Preverjene so bile navigacija, slike, sidra, manjkajoče datoteke in vodoravno prelivanje. Pot Domov--Storitve--Cenik--Kontakt je bila preizkušena tudi s kliki.
 
 S tipkovnico smo preverili dostop do povezave za preskok na vsebino. Povezave in polja imajo vidno obrobo fokusa, polja imajo povezane oznake, tabela pa naslove vrstic in stolpcev. Preverili smo prazna obvezna polja, napačen e-naslov, veljaven demo vnos, ponoven popravek podatkov in odpiranje odgovorov. Pri potrditvi obrazca ni bilo omrežnih zahtev ali zapisov v lokalno shrambo. To je osnovno preverjanje, ne neodvisna certifikacija dostopnosti.
 
+Po dopolnitvi vsebine smo lokalno preverili prikaz spremenjene strani Storitve in veljaven vnos v predstavitveni kontaktni obrazec. Pri veljavnem vnosu se je prikazalo obvestilo, da sporočilo ni bilo poslano in podatki niso bili shranjeni.
+
 Na telefonu se vsebina zloži v en stolpec, kot prikazuje slika~\ref{fig:mobilno}. Posnetki vseh štirih mobilnih strani so dodatno shranjeni v repozitoriju.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=48mm,height=125mm,keepaspectratio]{cenik-390.png}
 \caption{Cenik pri širini 390 px. Navigacija, tabela in gumb ostanejo dosegljivi. Lastni posnetek, 5.~12.~2026.}
 \label{fig:mobilno}
 \end{figure}
+
 Stran je statična predstavitev. Ne vsebuje računov, rezervacij, plačevanja ali dejanske servisne podpore.
 
 \begin{thebibliography}{9}

@@ -51,7 +51,8 @@
           <div class="field"><label for="storitev">Storitev</label><select id="storitev" name="storitev">
             <option value="">Izberi storitev</option><option value="diagnostika">Diagnostika</option><option value="popravilo">Popravilo računalnika</option><option value="nadgradnja">Nadgradnja</option><option value="podpora">IT podpora</option><option value="drugo">Drugo / ne vem</option>
           </select></div>
-          <div class="field"><label for="tezava">Opis težave *</label><textarea id="tezava" name="tezava" rows="4" required maxlength="2000" placeholder="Katero napravo uporabljaš in kaj ne deluje?"></textarea></div>
+          <div class="field"><label for="tezava">Opis težave *</label><textarea id="tezava" name="tezava" rows="4" required maxlength="2000" placeholder="Opiši napravo, težavo, kdaj se je pojavila in morebitno sporočilo o napaki."></textarea></div>
+          <p class="small">Za lažje razumevanje težave navedi vrsto in model naprave, operacijski sistem ter kaj si že poskusil.</p>
           <p class="small">* Obvezno polje. Ne vpisuj gesel ali drugih občutljivih podatkov.</p>
           <button class="button" type="submit" id="preveri" disabled>Preveri vnos (demo)</button>
           <p class="notice form-status" id="obvestilo" role="status" aria-live="polite" hidden></p>
@@ -60,7 +61,14 @@
     </div>
     <section class="section faq" aria-labelledby="vprasanja-naslov">
       <h2 id="vprasanja-naslov">Pogosta vprašanja</h2>
-      <details><summary>Kaj pripravim pred obiskom servisa?</summary><p>Zapiši model naprave, opis težave in morebitno sporočilo o napaki. Pri prenosniku pripravi tudi napajalnik. Pred predajo se dogovori o obsegu pregleda.</p></details>
+      <details>
+        <summary>Kaj pripravim pred obiskom servisa?</summary>
+        <p>Zapiši znamko in model naprave, operacijski sistem ter opis težave. Navedi, kdaj se je težava pojavila, kako pogosto se ponavlja in ali se prikaže sporočilo o napaki. Koristno je tudi opisati, katere rešitve si že poskusil. Pri prenosniku pripravi še napajalnik.</p>
+      </details>
+      <details>
+        <summary>Kako opišem težavo v obrazcu?</summary>
+        <p>Primer: Prenosnik z operacijskim sistemom Windows 11 se že en teden počasi zaganja in občasno zamrzne. Ponovni zagon težave ni odpravil. Za takšno težavo lahko izbereš diagnostiko. Pri preizkusu obrazca uporabi samo izmišljene podatke.</p>
+      </details>
       <details><summary>Ali potrebujem varnostno kopijo?</summary><p>Če je naprava še dostopna, pred posegom kopiraj pomembne datoteke na drug nosilec. Če podatkov ne moreš odpreti, to omeni ob opisu težave in ne izvajaj dodatnih posegov na slepo.</p></details>
       <details><summary>Ali je cena iz cenika končna?</summary><p>Ne. Cene so izmišljene in informativne. V načrtovanem postopku bi se po pregledu naprave dogovorili o posegu in strošku; rezervni deli in licence niso vključeni.</p></details>
       <details><summary>Ali lahko prek te strani rezerviram termin?</summary><p>Ne. Stran je študentski projekt, obrazec pa prikazuje vnos in preverjanje podatkov. Ne pošilja povpraševanj in ne rezervira terminov.</p></details>
