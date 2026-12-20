@@ -15,7 +15,27 @@
 
 Vse uporabljajo isti [CSS](assets/css/style.css). Kratek [JavaScript](assets/js/kontakt.js) po vgrajeni HTML validaciji izpiše potrditev demo vnosa. **Obrazec ne pošilja sporočil, ne rezervira terminov in ne shranjuje podatkov.** Cene in kontaktni podatki so izmišljeni.
 
-## Lokalni ogled
+## Predaja in preizkus
+
+Odpri [testne scenarije](testni-scenariji/) in pripadajoče [ocene KLM](klm/). Vsak test začni na sveže odprti domači strani. Za primerjavo z meritvami uporabi lokalne datoteke.
+
+| ID | Preizkus | KLM | Odgovorni član |
+| --- | --- | --- | --- |
+| BF-01 | [Preverjanje povpraševanja](testni-scenariji/scenarij-1-obrazec.md) | [Ocena](klm/klm-1-obrazec.md) | Žiga Trbovšek |
+| BF-02 | [Cena diagnostike](testni-scenariji/scenarij-2-diagnostika.md) | [Ocena](klm/klm-2-diagnostika.md) | Leo Dragić |
+| BF-03 | [Navigacija na ozkem zaslonu](testni-scenariji/scenarij-3-navigacija.md) | [Ocena](klm/klm-3-navigacija.md) | Anže Pečak |
+
+## Znane omejitve
+
+- Za potrditev vnosa mora biti omogočen JavaScript. Obrazec preverja le vnos v brskalniku. Po osvežitvi se na ohranitev podatkov ne moreš zanesti.
+- Cenik je informativen. Stran nima izračuna končne ponudbe ali povezave s servisom.
+- Preizkus pri širini 390 px preverja ozko postavitev z miško. Delovanja na vseh telefonih in z zasloni na dotik s tem ne preverimo.
+
+## Namestitev in lokalni zagon
+
+Brez orodja Git na GitHubu izberi **Code → Download ZIP**, razširi celoten arhiv in v mapi z README odpri **index.html**. Ohrani mapo assets ob datotekah HTML. Če vidiš naslov »Računalnik nagaja?«, preizkusi povezavo »Preglej storitve«.
+
+Za kloniranje potrebuješ Git.
 
 V terminalu:
 
@@ -61,9 +81,17 @@ tectonic dokumentacija/porocilo/main.tex
 ByteFix je izmišljeno slovensko podjetje, ustanovljeno leta 2024 v Mariboru. Posameznikom in manjšim podjetjem pomaga pri diagnostiki in popravilu računalnikov, nadgradnji komponent, namestitvi programske opreme ter vsakodnevnih tehničnih težavah. Njegova vizija je zagotoviti razumljivo, zanesljivo in dostopno IT podporo ter s popravilom in nadgradnjami podaljševati življenjsko dobo naprav.
 
 ## Ekipa
-- Žiga Trbovšek — [@zigatrbo](https://github.com/zigatrbo), veja `ziga`.
+- Žiga Trbovšek (vodja in lastnik repozitorija) — [@zigatrbo](https://github.com/zigatrbo), veja `ziga`.
 - Leo Dragić — [@leodragic](https://github.com/leodragic), veja `leo`.
 - Anže Pečak — [@anzepecak](https://github.com/anzepecak), veja `apecak`.
+
+### Dosedanje delo
+
+- Žiga je pripravil [primerjavo rešitev](PREGLED_RESITEV.pdf), štiri strani, preverjanje obrazca, samodejne preglede in objavo.
+- Leo je pripravil [seznam funkcionalnosti](FUNKCIONALNOSTI.md), dopolnil opise storitev, cen in primer uporabe v poročilu.
+- Anže je pripravil [žične modele](wireframe_00_navigacija.png), prilagodil mobilno navigacijo in dopolnil dokumentacijo s posnetki.
+
+Spremembe predlagaj iz svoje veje s pull requestom v main. Za pregled je v [CODEOWNERS](.github/CODEOWNERS) določen vodja. Za spremembe, ki jih pripravi vodja, naj zahtevek odpre drug član, saj avtor svojega zahtevka ne more odobriti.
 
 ## Povezave projekta
 - [Projektna tabla](https://github.com/users/zigatrbo/projects/1)
