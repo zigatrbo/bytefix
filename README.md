@@ -22,6 +22,8 @@ Odpri [testne scenarije](testni-scenariji/) in pripadajoče [ocene KLM](klm/). V
 | ID | Preizkus | KLM | Odgovorni član |
 | --- | --- | --- | --- |
 | BF-01 | [Preverjanje povpraševanja](testni-scenariji/scenarij-1-obrazec.md) | [Ocena](klm/klm-1-obrazec.md) | Žiga Trbovšek |
+| BF-02 | [Cena diagnostike](testni-scenariji/scenarij-2-diagnostika.md) | [Ocena](klm/klm-2-diagnostika.md) | Leo Dragić |
+| BF-03 | [Navigacija na ozkem zaslonu](testni-scenariji/scenarij-3-navigacija.md) | [Ocena](klm/klm-3-navigacija.md) | Anže Pečak |
 
 ## Znane omejitve
 
